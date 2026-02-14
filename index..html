@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>My Valentine</title>
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ }
+ 
+ body {
+ background: linear-gradient(135deg, #f9d1e7, #e6c6f2, #d1baf0);
+ min-height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ overflow-x: hidden;
+ position: relative;
+ padding: 20px;
+ }
+ 
+ .hearts {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 0;
+ }
+ 
+ .heart {
+  position: absolute;
+  font-size: 24px;
+  color: rgba(156, 39, 176, 0.7);
+  animation: float 8s infinite linear;
+  z-index: 0;
+}
+ 
+ @keyframes float {
+ 0% {
+ transform: translateY(100vh) rotate(0deg);
+ opacity: 0;
+ }
+ 10% {
+ opacity: 0.8;
+ }
+ 90% {
+ opacity: 0.6;
+ }
+ 100% {
+ transform: translateY(-100px) rotate(360deg);
+ opacity: 0;
+ }
+ }
+ 
+ .page {
+ background: rgba(255, 255, 255, 0.95);
+ border-radius: 25px;
+ box-shadow: 0 15px 35px rgba(156, 39, 176, 0.3);
+ padding: 40px;
+ width: 90%;
+ max-width: 850px;
+ text-align: center;
+ position: relative;
+ z-index: 2;
+ display: none;
+ animation: fadeIn 0.5s ease-out;
+ border: 3px solid #e1bee7;
+ }
+ 
+ @keyframes fadeIn {
+ from { opacity: 0; transform: translateY(20px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ 
+ .page.active {
+ display: block;
+ }
+ 
+ h1 {
+ color: #9c27b0;
+ font-size: 3.8rem;
+ margin-bottom: 30px;
+ text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+ font-weight: 800;
+ }
+ 
+ h2 {
+ color: #7b1fa2;
+ font-size: 2.8rem;
+ margin-bottom: 20px;
+ font-weight: 700;
+ }
+ 
+ p {
+ color: #4a148c;
+ font-size: 1.3rem;
+ line-height: 1.7;
+ margin-bottom: 25px;
+ max-width: 700px;
+ margin-left: auto;
+ margin-right: auto;
+ }
+ 
+ .buttons {
+ display: flex;
+ justify-content: center;
+ gap: 25px;
+ margin-top: 40px;
+ flex-wrap: wrap;
+ }
+ 
+ .btn {
+ background: linear-gradient(45deg, #ab47bc, #8e24aa);
+ color: white;
+ border: none;
+ padding: 18px 45px;
+ font-size: 1.4rem;
+ border-radius: 50px;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+ position: relative;
+ overflow: hidden;
+ font-weight: 600;
+ letter-spacing: 1px;
+ }
+ 
+ .btn:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 10px 25px rgba(156, 39, 176, 0.5);
+ }
+ 
+ .btn:active {
+ transform: translateY(1px);
+ }
+ 
+ .btn::after {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(255, 255, 255, 0.2);
+ transform: translateX(-100%);
+ transition: transform 0.3s ease;
+ }
+ 
+ .btn:hover::after {
+ transform: translateX(0);
+ }
+ 
+ .no-btn {
+ background: linear-gradient(45deg, #ff4081, #f50057);
+ }
+ 
+ .date-options {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 25px;
+ margin: 40px 0;
+ }
+ 
+ .date-option {
+ background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+ border-radius: 20px;
+ padding: 25px;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ box-shadow: 0 8px 20px rgba(156, 39, 176, 0.2);
+ border: 2px solid #ce93d8;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ min-height: 220px;
+ }
+ 
+ .date-option:hover {
+ transform: translateY(-8px);
+ box-shadow: 0 12px 25px rgba(156, 39, 176, 0.35);
+ border-color: #ab47bc;
+ background: linear-gradient(135deg, #f3e5f5, #d1c4e9);
+ }
+ 
+ .date-option h3 {
+ color: #7b1fa2;
+ margin-bottom: 15px;
+ font-size: 1.8rem;
+ }
+ 
+ .date-option p {
+ color: #4a148c;
+ font-size: 1.1rem;
+ margin-bottom: 0;
+ }
+ 
+ .date-icon {
+ font-size: 50px;
+ margin-bottom: 15px;
+ color: #9c27b0;
+ }
+ 
+ .date-image {
+  width: 100%;
+  max-width: 600px;
+
+  height: auto;
+  max-height: 350px;
+
+  object-fit: contain;
+  display: block;
+  margin: 25px auto;
+
+  border-radius: 15px;
+  background-color: #f3e5f5;
+
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border: 3px solid #e1bee7;
+}
+ 
+ .memories-gallery {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+ gap: 15px;
+ margin: 30px 0;
+ }
+ 
+ .memory-item {
+  height: 150px; /* you can adjust this height */
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 2px solid #e1bee7;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #f3e5f5;
+}
+
+.memory-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* this makes the picture fill the box without stretching */
+  display: block;
+  border-radius: 10px;
+}
+
+ 
+ .memory-item:hover {
+ transform: scale(1.05);
+ }
+ 
+ .memory-item::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+ }
+ 
+.memory-1 { background: url('pic1.jpg') center/cover no-repeat; }
+.memory-2 { background: url('pic2.jpg') center/cover no-repeat; }
+.memory-3 { background: url('pic3.jpg') center/cover no-repeat; }
+.memory-4 { background: url('pic4.jpg') center/cover no-repeat; }
+.memory-5 { background: url('pic5.jpg') center/cover no-repeat; }
+.memory-6 { background: url('pic6.jpg') center/cover no-repeat; }
+.memory-7 { background: url('pic7.jpg') center/cover no-repeat; }
+.memory-8 { background: url('pic8.jpg') center/cover no-repeat; }
+
+ 
+ .back-btn {
+ background: linear-gradient(45deg, #e1bee7, #ce93d8);
+ color: #4a148c;
+ margin-top: 20px;
+ }
+ 
+ .music-control {
+ position: fixed;
+ bottom: 20px;
+ right: 20px;
+ background: rgba(255, 255, 255, 0.9);
+ border-radius: 50%;
+ width: 60px;
+ height: 60px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ cursor: pointer;
+ box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+ z-index: 10;
+ transition: all 0.3s ease;
+ border: 2px solid #ce93d8;
+ }
+ 
+ .music-control:hover {
+ transform: scale(1.1);
+ box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+ }
+ 
+ .music-control i {
+ font-size: 28px;
+ color: #9c27b0;
+ }
+ 
+ @media (max-width: 600px) {
+ h1 {
+ font-size: 2.5rem;
+ }
+ 
+ h2 {
+ font-size: 2rem;
+ }
+ 
+ .page {
+ padding: 25px;
+ }
+ 
+ .date-options {
+ grid-template-columns: 1fr;
+ }
+ 
+ .btn {
+ padding: 15px 35px;
+ font-size: 1.2rem;
+ }
+ }
+ 
+ @media (max-width: 480px) {
+ .memories-gallery {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ }
+ </style>
+ </head>
+ <body>
+ <!-- Floating hearts background -->
+ <div class="hearts" id="hearts"></div>
+ 
+ <!-- Music control -->
+ <div class="music-control" id="musicControl">
+ <i>🎵</i>
+ </div>
+ 
+ <!-- Pages -->
+ <div class="page active" id="page1">
+ <h1>Will you be my Valentine,Ysa?</h1>
+ <p>Ngayong Pebrero ikaw ay aking inaaya, na samahan ako at maging malaya.
+    Ako ay seryoso at hindi nagbibiro, pag ikaw ay pumayag ika'y di mabibigo.
+    Kaya tanggapin mo itong pag-ibig ko, ket ikaw ay minsan di naliligo.
+    
+ </p>
+ <div class="buttons">
+ <button class="btn" id="yesBtn">YES NA YES!!!</button>
+ <button class="btn no-btn" id="noBtn">AYOKO NGA!</button>
+ </div>
+ </div>
+ 
+ <div class="page" id="page2">
+ <h2>Sayo yan lahat??!! </h2>
+ <p>Dika kaya karhamahin nan baby?</p>
+ 
+ <div class="date-options">
+ <div class="date-option" data-date="restaurant">
+ <div class="date-icon">🍔</div>
+ <h3>KAIN TAYO BABY!!</h3>
+ <p>Karinderya or Sammg??</p>
+ </div>
+ <div class="date-option" data-date="photobooth">
+ <div class="date-icon">📸</div>
+ <h3>PHOTOBOOTH DIN</h3>
+ <p>LAGI DI NATUTULOY</p>
+ </div>
+ <div class="date-option" data-date="mall">
+ <div class="date-icon">🌺</div>
+ <h3>FLOWERSSS PARA SA BABY KOOO!!</h3>
+ <p>Lahat ng flowers paborito eh kaya sinama ko lahat!</p>
+ </div>
+ <div class="date-option" data-date="memories">
+ <div class="date-icon">💝</div>
+ <h3>OUR PICTURES!!</h3>
+ <p>Swerte mo baby may mga picture ka kasama ako hah!!</p>
+ </div>
+ </div>
+ 
+ <button class="btn back-btn" id="backToQuestion">Back</button>
+ </div>
+ 
+ <div class="page" id="pageRestaurant">
+ <h2>BABY KAIN TAYO PLEASEEEEEEE!!</h2>
+ <img src="restaurant.jpg" class="date-image" alt="Restaurant Date">
+ <p>Pili kana baby kahit saan mo gusto, eat tayo libre mo na thanks thanks!</p>
+ <button class="btn back-btn" data-back="page2">Back to Choices</button>
+ </div>
+ 
+ <div class="page" id="pagePhotobooth">
+ <h2>Photobooth Na Di Matuloytuloy📷</h2>
+ <img src="photobooth.jpg" class="date-image" alt="Photobooth Date">
+ <p>Baby pwede matuloy na photobooth natin? TAGAL NA PLINANO WALA PARIN HAY NAKO YOU DON'T LOVE ME!</p>
+ <button class="btn back-btn" data-back="page2">Back to Choices</button>
+ </div>
+ 
+ <div class="page" id="pageMall">
+ <h2>Grabeng Flower To!</h2>
+ <img src="mall.jpg" class="date-image" alt="Mall Date">
+ <p>HEHE MAY BITAW YUNG  FLOWERS NA IBIBIGAY KO SAYO BABY BLEHHHH LABYUUUU!!!</p>
+ <button class="btn back-btn" data-back="page2">Back to Choices</button>
+ </div>
+ 
+ <div class="page" id="pageMemories">
+ <h2>MGA PICTURE NATIN NA MAY BITAW</h2>
+ <p>I LOVE YOU SO MUCH BABYYYYY!!!!</p>
+ 
+ <div class="memories-gallery">
+  <div class="memory-item"><img src="pic1.jpg" alt="Memory 1"></div>
+  <div class="memory-item"><img src="pic2.jpg" alt="Memory 2"></div>
+  <div class="memory-item"><img src="pic3.jpg" alt="Memory 3"></div>
+  <div class="memory-item"><img src="pic4.jpg" alt="Memory 4"></div>
+  <div class="memory-item"><img src="pic5.jpg" alt="Memory 5"></div>
+  <div class="memory-item"><img src="pic6.jpg" alt="Memory 6"></div>
+  <div class="memory-item"><img src="pic7.jpg" alt="Memory 7"></div>
+  <div class="memory-item"><img src="pic8.jpg" alt="Memory 8"></div>
+</div>
+
+ 
+ <p>WORTH IT LAHAT BABY!!! HAPPY VALENTINES DAY ULIT!!!!</p>
+ <button class="btn back-btn" data-back="page2">Back to Choices</button>
+ </div>
+ 
+ <!-- Background music -->
+ <audio id="backgroundMusic" loop>
+ <source src="valentines.mp3.mp3" type="audio/mpeg">
+ </audio>
+ 
+ <script>
+// Create floating hearts
+const heartsContainer = document.getElementById('hearts');
+
+for (let i = 0; i < 50; i++) {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '♥';
+
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 6 + 6 + "s";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+
+  heartsContainer.appendChild(heart);
+}
+
+// Page navigation
+const pages = {
+  page1: document.getElementById('page1'),
+  page2: document.getElementById('page2'),
+  pageRestaurant: document.getElementById('pageRestaurant'),
+  pagePhotobooth: document.getElementById('pagePhotobooth'),
+  pageMall: document.getElementById('pageMall'),
+  pageMemories: document.getElementById('pageMemories')
+};
+
+function showPage(pageId) {
+  Object.values(pages).forEach(page => {
+    page.classList.remove('active');
+  });
+  pages[pageId].classList.add('active');
+}
+
+// Buttons
+document.getElementById('yesBtn').addEventListener('click', () => {
+  showPage('page2');
+
+  if (!isPlaying) {
+    backgroundMusic.volume = 0.3;
+    backgroundMusic.play();
+    isPlaying = true;
+  }
+});
+
+
+document.getElementById('backToQuestion').addEventListener('click', () => {
+  showPage('page1');
+});
+
+// Date selection
+document.querySelectorAll('.date-option').forEach(option => {
+  option.addEventListener('click', () => {
+    const dateType = option.getAttribute('data-date');
+    const capitalized = dateType.charAt(0).toUpperCase() + dateType.slice(1);
+
+    showPage("page" + capitalized);
+  });
+});
+
+// Back buttons
+document.querySelectorAll('.back-btn[data-back]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showPage(btn.getAttribute('data-back'));
+  });
+});
+
+// Moving "No" button
+const noBtn = document.getElementById('noBtn');
+
+noBtn.addEventListener('mouseover', moveButton);
+noBtn.addEventListener('click', moveButton);
+
+function moveButton() {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+
+  const randomX = Math.floor(Math.random() * maxX) + 20;
+  const randomY = Math.floor(Math.random() * maxY) + 20;
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+  noBtn.style.transition = 'left 0.3s, top 0.3s';
+
+  const phrases = [
+    "Yoko!",
+    "BLEH!",
+    "GO AWAY!",
+    "DUN KA NGA",
+    "NO YDC",
+    "DI MOKO LOVE YOKO",
+    "JAN KANA!"
+  ];
+
+  noBtn.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+}
+
+// Music
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicControl = document.getElementById('musicControl');
+let isPlaying = false;
+
+document.body.addEventListener('click', function initMusic() {
+  if (!isPlaying) {
+    backgroundMusic.volume = 0.3;
+
+    backgroundMusic.play().then(() => {
+      isPlaying = true;
+      musicControl.innerHTML = '<i>🎵</i>';
+    }).catch(e => {
+      console.log("Autoplay prevented:", e);
+    });
+  }
+
+  document.body.removeEventListener('click', initMusic);
+}, { once: true });
+
+musicControl.addEventListener('click', () => {
+  if (isPlaying) {
+    backgroundMusic.pause();
+    musicControl.innerHTML = '<i>🔇</i>';
+  } else {
+    backgroundMusic.play();
+    musicControl.innerHTML = '<i>🎵</i>';
+  }
+
+  isPlaying = !isPlaying;
+});
+
+// Click hearts
+document.body.addEventListener('click', (e) => {
+  if (
+    e.target.classList.contains('btn') ||
+    e.target.classList.contains('date-option') ||
+    e.target.closest('.date-option')
+  ) return;
+
+  const heart = document.createElement('div');
+
+  heart.innerHTML = '♥';
+  heart.style.position = 'fixed';
+  heart.style.left = e.clientX + "px";
+  heart.style.top = e.clientY + "px";
+  heart.style.fontSize = '30px';
+  heart.style.pointerEvents = 'none';
+  heart.style.animation = 'float 3s ease-out forwards';
+  heart.style.zIndex = '9999';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 3000);
+});
+</script>
+</body>
+ </html>
